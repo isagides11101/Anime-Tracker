@@ -1,11 +1,10 @@
 {
     "name": "Anime-Tracker",
     "version": "1.0.0",
-    "main": "main.js",
     "scripts": {
-        "start": "npx electron ."
+        "start": "node server.js"
     },
-    "devDependencies": {
-        "electron": "^42.4.1"
+    "dependencies": {
+        "express": "^5.3.0"
     }
 }

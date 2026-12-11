@@ -48,7 +48,7 @@ function mostrarAnimes(lista) {
         </div>
         <div class="card-meta-row">
           <span class="meta-icon">⭐</span>
-          <span>${anime.puntuacion ? anime.puntuacion + ' / 10' : 'Sin puntuación'}</span>
+          <span>${anime.puntuacion ? '★'.repeat(anime.puntuacion) : 'Sin puntuación'}</span>
         </div>
       </div>
 
@@ -112,6 +112,29 @@ function actualizarContador() {
   document.getElementById('cnt-pendiente').textContent  = lista.filter(a => a.estado === 'Pendiente').length;
 }
 
+const estrellas = document.querySelectorAll('.star');
+ estrellas.forEach( function(estrella){
+  
+  estrella.addEventListener('click', function(){
+    
+    const valorclic = parseInt(estrella.dataset.value);
+
+  
+
+  document.getElementById('input-puntuacion').value = valorclic;
+
+  estrellas.forEach(function(otraEstrella){
+    const valorOtra = parseInt(otraEstrella.dataset.value);
+    if (valorOtra <= valorclic){
+      otraEstrella.classList.add('selected');
+    } else {
+      otraEstrella.classList.remove('selected');
+    }
+    });
+     
+  });
+ });
+
 document.getElementById('btn-agregar').addEventListener('click', function () {
   const titulo      = document.getElementById('input-titulo').value.trim();
   const genero      = document.getElementById('input-genero').value.trim();
@@ -128,7 +151,7 @@ document.getElementById('btn-agregar').addEventListener('click', function () {
     titulo,
     genero,
     episodios: Number(episodios) || 0,
-    puntuacion: puntuacion !== '' ? Number(puntuacion) : null,
+    puntuacion: puntuacion !== '' ? Number(puntuacion) : null ,
     estado
   };
 
@@ -143,6 +166,7 @@ document.getElementById('btn-agregar').addEventListener('click', function () {
   document.getElementById('input-genero').value      = '';
   document.getElementById('input-episodios').value   = '';
   document.getElementById('input-puntuacion').value  = '';
+  document.querySelectorAll('.star').forEach(b => b.classList.remove('selected'));
 
   renderLista();
 });
